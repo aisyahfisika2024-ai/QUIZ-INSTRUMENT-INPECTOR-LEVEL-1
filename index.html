@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis 20 Soal (+4 / -1)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .quiz-container {
+      max-width: 700px;
+      margin: auto;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .info-box {
+      background: #eef6ff;
+      border-left: 4px solid #007bff;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .question-block {
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .question-text {
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .option-label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+    .btn-group {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    button.reset-btn {
+      background-color: #6c757d;
+    }
+    button.reset-btn:hover {
+      background-color: #545b62;
+    }
+    #result {
+      margin-top: 24px;
+      padding: 16px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border: 1px solid #dee2e6;
+      display: none;
+    }
+    .score-highlight {
+      font-size: 22px;
+      font-weight: bold;
+      color: #007bff;
+    } .biodata-box {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  margin-bottom: 25px;
+}
+
+.biodata-box h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <h2>Ujian Pilihan Ganda (20 Soal)</h2>
+    
+
+    
+      <div class="biodata-box">
+  <h3>Isi Biodata Peserta</h3>
+  <div class="form-group">
+    <label for="nama">Nama Lengkap *</label>
+    <input type="text" id="nama" placeholder="Contoh: Budi Santoso" required />
+  </div>
+  <div class="form-group">
+    <label for="email">Alamat Email *</label>
+    <input type="email" id="email" placeholder="Contoh: budi@email.com" required />
+  </div>
+  <div class="form-group">
+    <label for="wa">Nomor WhatsApp *</label>
+    <input type="tel" id="wa" placeholder="Contoh: 081234567890" required />
+  </div>
+</div>
+<div id="quiz"></div>
+      <button id="submit-btn" type="button">Selesai &amp; Hitung Skor</button>
+      <button id="reset-btn" class="reset-btn" type="button">Reset Jawaban</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      { question: "Karakteristik dari resistor pengganti dari dua buah resistor yang dirangkai secara paralel adalah?", options: { a: "Nilainya lebih kecil dari resistor yang paling besar", b: "Nilainya lebih besar dari resistor yang paling kecil", c: "Nilainya lebih besar dari resistor yang paling besar ", d: "Nilainya lebih kecil dari resistor yang paling kecil" }, answer: "d" },
+      { question: "Karakteristik dari resistor pengganti dari dua buah resistor yang dirangkai secara seri adalah", options: { a: "Nilainya lebih besar dari resistor yang paling besar", b: "Nilainya lebih kecil dari resistor yang paling besar", c: "Nilainya lebih kecil dari resistor yang paling kecil", d: "Nilainya lebih besar dari resistor yang paling kecil" }, answer: "a" },
+      { question: "Pada rangkaian resistor yang disusun secara paralel...", options: { a: "Daya displaynya sama", b: "Resistansinya sama", c: "Arus pada resistor sama", d: "Tegangan pada resistor sama" }, answer: "d" },
+      { question: "Jalur listrik dirumah mempunyai beda tegangan 220 V, berapakah harga tegangan maksimumnya...", options: { a: "220 akar 2", b: "220 akar 3",c: "220 akar 5", d: "220 akar 4" }, answer: "a" },
+      { question: "Pada rangkaian RLC seri dengan R =80 Ohm,XL = 100 Ohm, dan XC = 40 Ohm, disambungkan dengan sumber tegangan bolak-balik yangv mempunyi tegangan maksimum 120 V. Tentukan arus maksimum pada rangkaian...", options: { a: "1,2 A", b: "1,5 A", c: "1,7 A", d: "1,8 A" }, answer: "a" },
+      { question: "Pada frekuensi 100 HZ ,reatansi dari sebuah kapasitor adalah 4000 Ohm dan reaktansi dari sebuah induktor adalah 1000 Ohm. Jika kapasitor dan induktor itu dipasang pada sebuah rangkaian, maka pada frekuensi berapakah resonansi terjadi...", options: { a: "200 HZ", b: "300 HZ", c: "400 HZ", d: "500 HZ" }, answer: "a" },
+      { question: "Pada rangkaian RLC seri dengan R = 40 Ohm , XL = 50 Ohm, dan XC = 20 Ohm ,disambungkan dengan sumber tegangan bolak-balik yang mempunyai tegangan efektif 110 V. Tentukan daya yang digunakan oleh seluruh rangkaian ...", options: { a: "193,6 Watt", b: "231,6 Watt", c: "317,6 Watt", d: "121,6 Watt" }, answer: "a" },
+      { question: "Manakah dari pernyatan berikut yang merupakan batasan utama dari penerapan prinsip superposisi pada suatu rangakiann listrik...", options: { a: "Hanya dapat diterapkan pada rangkaian yang mengandung elemen non-linear seperti dioda", b: "Dapat digunakan untuk menghitung daya yang diserap oleh suatu komponen secara langsung dengan menjumlahkan daya dari masing-masing sumber", c: "Hanya berlaku untuk rangkaian linear dan tidak dapat digunakan untuk menghitung data total secara langsung dengan menjumlahkan daya dari setiap sumber", d: "Hanya bisa digunakan jika rangkaian hanya memiliki satu jenis sumber tegangan bebas" }, answer: "c" },
+      { question: "Saat menggunakan prinsip superposisi pada suatu rangkaian dengan beberapa sumber independen, bagaimana perlakuan terhadap sumber tegangan bebas ketika dinonaktifkan sementara...", options: { a: "Diganti dengan rangkain terbuka", b: "Diganti dengan hubung singkat", c: "Dihapus sepenuhnya dari diagram tanpa menggantikannya dengan komponen apa pun", d: "Nilainya dibalik polaritasnya menjadi negatif dari nilai semula" }, answer: "b" },
+      { question: "Dalam teori graf rangakain listrik, manakah definisi yang paling tepat untuk sebuah branch...", options: { a: "Titik pertemuan antara tiga atau lebih elemen rangakain", b: "Setiap lintasan tertutup tunggal yang kembali ke titik awal tanpa melewati node yang sama dua kali", c: "Sebuah elemen tunggal ideal beserta dua terminal penghubungnya", d: "Gabungan dari sebuah resistor yang tersusun secara seri dalam suatu jala-jala" }, answer: "c" },
+      { question: "Apa perbedaan mendasar antara konsep loop dan mesh pada analisis suatu rangakain planar...", options: { a: "mesh adalah loop khusus yang tidak mengadung loop lain di bagian dalamnya", b: "Loop hanya boleh berisi resistor, sedangkan mesh hanya boleh berisi sumber tegangan", c: "Loop tidak harus berupa lintasan tertitup, sedangkan mesh wajib berupa lintasan tertutup", d: "jumlah mesh dalam suatu rangkain selalu lebih sedikit daripada jumlah total branch" }, answer: "a" },
+      { question: "Jika suatu rangakain terhubung dengan b buah cabang dan n buah simpul, berapakah jumlah persamaan KVL independent yang dihasilkan melalui analisis mesh...", options: { a: "n-1 persamaan", b: "b-n+1 persamaan", c: "b+n-1 persamaan", d: "2b-n persamaan" }, answer: "b" },
+      { question: "Bagaimana karakteristik perubahan nilai reaktansi induktif (X1) dan reaktansi kapasitif (Xc) jika frekuensi sumber(f) dinaikan secara kontinu...", options: { a: "XL naik dan Xc ikut naik", b: "XL turun dan Xc ikut naik", c: "XL naik secara linear dan Xc ikut turun secara hiperbolik", d: "Keduanya bernilai konstan tidak dipengaruhi oleh perubahan frekuensi" }, answer: "c" },
+      { question: "Pada kondisi resonasi seri ideal antara resistor, induktor ,dan kapasitor, manakah pernyataan dibawah ini yang benar...", options: { a: "impedansi total rangakain bernilai maksimum dan arus rangkaian bernilai minimum", b: "XL=Xc ,sehingga impedansi total bernilai minimum dan bersifat murni resistif(Z = R)", c: "Sudut fasa antara tegangan total dan arus total bernilai 90 derajat tertinggal", d: "Frekuensi resonansi hanya ditentukan oleh besar nilai hambatan R" }, answer: "b" },
+      { question: "Dalam analisis rangkaian ideal, bagaimana pengaruh perubahan frekuensi terhadap nilai resistansi murni dari sebuah resistor...", options: { a: "Nilainya bertambah seiring bertambahnya frekuensi", b: "Nilainya mengecil secara proporsional dengan 1/f", c: "Nilainya tetap tidak bergantung pada perubahan frekuensi", d: "Nilainya menjadi nol ketika mencapai frekuensi tinggi" }, answer: "c" },
+      { question: "Dalam sistem internasional ,satuan turunan Volt jika dijabarkan kedalam satuan-satuan besaran pokok SI adalah...", options: { a: "kg.m^2.s^-3.A^-1", b: "kg.m.s^-2.A^-1", c: "Newton.Coulomb^-1", d: "Watt.Ampere^-1" }, answer: "a" },
+      { question: "Manakah pernyataan yang paling tepat mengenai perbedaan penanganan besaran pokok arus listrik anatar sistem internasional dan sistem CGS...", options: { a: "Dalam SI Ampere adalah besaran pokok ,sedangkan dalam sistem CGS arus listrik diturunkan dari besaran  mekanik panjang, massa, dan waktu", b: "Sistem imperal menggunakan Horsepower-Volt sebagai satuan standar dasar untuk daya listrik rumah tangga", c: " Satuan induksi magnetik B dalam sistem SI adalah Gauss, xsedangkan dalam CGS adalah Tesla", d: "Sistem CGS tidak mengenal adanya tetapan permitivitas vakum maupun permebilitas vakum " }, answer: "a" },
+      { question: "Dimanakah posisi tingkat konduktivitas listrik bahan semikonduktor jika dibandingkan dengan konduktor dan isolator...", options: { a: "Lebih tinggi daripada kondukktor pada kondisi standar", b: "Berada diantar konduktivitas konduktor dan isolator", c: "Sama persis dengan nilai konduktivitas isolator murni", d: "Selalu bernilai nol kecuali diberikan tegangan kejut yang sanagat ekstem" }, answer: "b" },
+      { question: "Unsur pengotor manakah yang paling umum ditambahkan ke dalam silikon untuk memodifikasi sifat listriknya...", options: { a: "Natrium, kalsium ,dan besi", b: ".Emas, perak, dan tembaga", c: "Boron, fosfor, dan arsenik", d: "Helium, neon, dan argon" }, answer: "c" },
+      { question: "Dalam cara kerja transistor sebagai sakelar, bagian mana yang diberikan sinyal untuk menentukan apakah arus dapat mengalir dari sumber ke drain...", options: { a: "Gerbang", b: "Dopan Boron", c: "Lapisan silikon dioksida bagian bawah", d: "Substart alumunium eksternal" }, answer: "a" }
+    ];
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    const quizContainer = document.getElementById("quiz");
+    const submitBtn = document.getElementById("submit-btn");
+    const resetBtn = document.getElementById("reset-btn");
+    const resultContainer = document.getElementById("result");
+
+    function loadQuiz() {
+      let htmlOutput = "";
+
+      questions.forEach((item, index) => {
+        let optionsHtml = "";
+        for (const key in item.options) {
+          optionsHtml += `
+            <label class="option-label">
+              <input type="radio" name="question${index}" value="${key}">
+              ${key.toUpperCase()}. ${escapeHTML(item.options[key])}
+            </label>
+          `;
+        }
+
+        htmlOutput += `
+          <div class="question-block">
+            <div class="question-text">${index + 1}. ${escapeHTML(item.question)}</div>
+            ${optionsHtml}
+          </div>
+        `;
+      });
+
+      quizContainer.innerHTML = htmlOutput;
+    }
+
+    function calculateScore() {
+      let benar = 0;
+      let salah = 0;
+      let kosong = 0;
+
+      questions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="question${index}"]:checked`);
+
+        if (!selected) {
+          kosong++;
+        } else if (selected.value === item.answer) {
+          benar++;
+        } else {
+          salah++;
+        }
+      });
+
+      const totalSkor = (benar * 4) + (salah * -1);
+      const skorMaksimal = questions.length * 4;
+
+      resultContainer.style.display = "block";
+      resultContainer.innerHTML = `
+        <div class="score-highlight">Total Skor: ${totalSkor} / ${skorMaksimal}</div>
+        <p>
+          ✅ Benar: <strong>${benar}</strong> soal (× 4 = +${benar * 4})<br>
+          ❌ Salah: <strong>${salah}</strong> soal (× -1 = -${salah})<br>
+          ⚪ Tidak Dijawab: <strong>${kosong}</strong> soal (× 0 = 0)
+        </p>
+      `;
+
+      resultContainer.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      const checkedInputs = document.querySelectorAll('input[type="radio"]:checked');
+      checkedInputs.forEach(input => input.checked = false);
+      resultContainer.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    loadQuiz();
+    submitBtn.addEventListener("click", calculateScore);
+    resetBtn.addEventListener("click", resetQuiz);
+  </script>
+
+</body>
+</html>
