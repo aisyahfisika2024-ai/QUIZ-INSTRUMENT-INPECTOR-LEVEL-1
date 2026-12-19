@@ -282,7 +282,7 @@
       quizContainer.innerHTML = htmlOutput;
     }
 
-    function calculateScore(const urlWebApp = "TEMPEL_URL_WEB_APP_GOOGLE_KAMU_DI_SINI";
+    function calculateScore(const urlWebApp = "https://script.google.com/d/1QGj5IS7G3EYL2SZ8sKkx3a990LsmUnwdDZtj5t7ELME-We2-_RZgGipo/edit?usp=sharing";
 
   const dataHasil = {
     nama: document.getElementById("nama").value,
