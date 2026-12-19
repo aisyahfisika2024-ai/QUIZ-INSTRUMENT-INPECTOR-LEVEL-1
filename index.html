@@ -282,7 +282,24 @@
       quizContainer.innerHTML = htmlOutput;
     }
 
-    function calculateScore() {
+    function calculateScore(const urlWebApp = "TEMPEL_URL_WEB_APP_GOOGLE_KAMU_DI_SINI";
+
+  const dataHasil = {
+    nama: document.getElementById("nama").value,
+    email: document.getElementById("email").value,
+    wa: document.getElementById("wa").value,
+    totalSkor: totalSkor,
+    benar: benar,
+    salah: salah,
+    kosong: kosong
+  };
+
+  fetch(urlWebApp, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dataHasil)
+  });) {
       let benar = 0;
       let salah = 0;
       let kosong = 0;
@@ -311,6 +328,22 @@
           ⚪ Tidak Dijawab: <strong>${kosong}</strong> soal (× 0 = 0)
         </p>
       `;
+      const dataHasil = {
+    nama: document.getElementById("nama").value, // Sesuaikan "nama" dengan id input namamu
+    totalSkor: totalSkor,
+    benar: benar,
+    salah: salah,
+    kosong: kosong
+  };
+
+  fetch(urlWebApp, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dataHasil)
+  });
+  
+
 
       resultContainer.scrollIntoView({ behavior: "smooth" });
     }
