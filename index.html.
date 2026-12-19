@@ -282,7 +282,7 @@
       quizContainer.innerHTML = htmlOutput;
     }
 
-    function calculateScore(const urlWebApp = "https://script.google.com/d/1QGj5IS7G3EYL2SZ8sKkx3a990LsmUnwdDZtj5t7ELME-We2-_RZgGipo/edit?usp=sharing";
+    function calculateScore(const urlWebApp = "https://script.google.com/macros/s/AKfycbxS4HRyYWIXKGxUUFkGaNYABkVe0Jb-_HT_ev7i8zhXjAveK1uT0D0QvkiIfx6xifH-VQ/exec";
 
   const dataHasil = {
     nama: document.getElementById("nama").value,
