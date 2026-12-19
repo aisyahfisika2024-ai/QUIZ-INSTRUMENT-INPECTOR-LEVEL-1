@@ -282,24 +282,7 @@
       quizContainer.innerHTML = htmlOutput;
     }
 
-    function calculateScore(const urlWebApp = "https://script.google.com/macros/s/AKfycbxS4HRyYWIXKGxUUFkGaNYABkVe0Jb-_HT_ev7i8zhXjAveK1uT0D0QvkiIfx6xifH-VQ/exec";
-
-  const dataHasil = {
-    nama: document.getElementById("nama").value,
-    email: document.getElementById("email").value,
-    wa: document.getElementById("wa").value,
-    totalSkor: totalSkor,
-    benar: benar,
-    salah: salah,
-    kosong: kosong
-  };
-
-  fetch(urlWebApp, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(dataHasil)
-  });) {
+    function calculateScore() {
       let benar = 0;
       let salah = 0;
       let kosong = 0;
@@ -326,10 +309,13 @@
           ✅ Benar: <strong>${benar}</strong> soal (× 4 = +${benar * 4})<br>
           ❌ Salah: <strong>${salah}</strong> soal (× -1 = -${salah})<br>
           ⚪ Tidak Dijawab: <strong>${kosong}</strong> soal (× 0 = 0)
-        </p>
+       </p>
       `;
+      const urlWebApp = "https://script.google.com/macros/s/AKfycbxS4HRyYWIXKGxUUFkGaNYABkVe0Jb-_HT_ev7i8zhXjAveK1uT0D0QvkiIfx6xifH-VQ/exec"
       const dataHasil = {
     nama: document.getElementById("nama").value, // Sesuaikan "nama" dengan id input namamu
+   email: document.getElementById("email").value, // Sesuaikan "nama" dengan id input namamu
+    wa: document.getElementById("wa").value, // Sesuaikan "nama" dengan id input namamu
     totalSkor: totalSkor,
     benar: benar,
     salah: salah,
@@ -358,6 +344,8 @@
     loadQuiz();
     submitBtn.addEventListener("click", calculateScore);
     resetBtn.addEventListener("click", resetQuiz);
+
+
   </script>
 
 </body>
